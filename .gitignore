@@ -1,0 +1,9 @@
+node_modules/
+dist/
+apps/web/dist/
+apps/web/.angular/
+*.log
+.DS_Store
+.env
+playwright-report/
+test-results/
