@@ -38,7 +38,7 @@ to your repos.
    secrets, so it's set per-repo (same name everywhere, so the workflow is
    identical):
    ```bash
-   gh secret set RENDER_API_KEY --repo koujiDev/<repo> --body "$RENDER_API_KEY"
+   gh secret set RENDER_API_KEY --repo kouji-dev/solopreneur-starter --body "$RENDER_API_KEY"
    ```
 2. In Render: **New → Blueprint → pick the repo**. Render reads `render.yaml` and
    creates `hono-api` + `angular-web`, linked to the repo. The web build gets the

@@ -24,7 +24,7 @@ secret on `koujiDev`.
 | API hosting | Render **Web Service** (Node runtime) |
 | Infra as code | `render.yaml` Blueprint, committed to repo (single source of truth) |
 | Repo visibility | Private |
-| Render ↔ GitHub link | Render GitHub App installed once on `koujiDev` (all repos) |
+| Render ↔ GitHub link | Render GitHub App installed once on the `kouji-dev` account (all repos) |
 | `RENDER_API_KEY` scope | **Per-repo** GitHub secret (org secrets don't reach private repos on GitHub Free) |
 | Per-repo provisioning | Blueprint connect once in Render (~3 clicks), then push-to-deploy |
 | Monorepo layout | Two apps only: `apps/api`, `apps/web` (no `packages/` yet) |
@@ -128,13 +128,13 @@ single deploy trigger.
 ## Account setup
 
 One-time (covers every repo):
-- **Install the Render GitHub App** on the `koujiDev` org with access to all
+- **Install the Render GitHub App** on the `kouji-dev` account with access to all
   repos. Required because repos are private — a single repo-access consent that
   covers every current and future repo.
 
 Per repo (private repos on GitHub Free can't read org secrets):
 - **Set the repo secret** `RENDER_API_KEY`:
-  `gh secret set RENDER_API_KEY --repo koujiDev/<repo> --body "$RENDER_API_KEY"`
+  `gh secret set RENDER_API_KEY --repo kouji-dev/solopreneur-starter --body "$RENDER_API_KEY"`
 
 > **Why per-repo, not org-wide:** GitHub organization secrets are only readable
 > by **public** repos on the Free plan; in a private repo on a free org,
@@ -162,7 +162,7 @@ Assumes the one-time account setup above is already done.
 
 1. Create repo from this template. The Render GitHub App already has access
    (all-repos grant). Set the repo secret once:
-   `gh secret set RENDER_API_KEY --repo koujiDev/<repo> --body "$RENDER_API_KEY"`.
+   `gh secret set RENDER_API_KEY --repo <owner>/<repo> --body "$RENDER_API_KEY"`.
 2. In Render: **New → Blueprint → pick the repo** (~3 clicks, once). Render reads
    `render.yaml` and creates both services, linked to the repo URL.
 3. Push to main → CI → green → deploy job auto-discovers the repo's services by
