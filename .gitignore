@@ -7,3 +7,4 @@ apps/web/.angular/
 .env
 playwright-report/
 test-results/
+.rtk/
