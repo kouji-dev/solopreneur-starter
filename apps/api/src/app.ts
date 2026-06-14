@@ -24,7 +24,9 @@ app.use(
   }),
 );
 
-// Better Auth handles all /api/auth/* requests.
+// Better Auth handles all /api/auth/* requests. Only POST/GET are needed for
+// email+password; cross-site CORS preflight (OPTIONS) is answered by the cors()
+// middleware above before it ever reaches this handler.
 app.on(['POST', 'GET'], '/api/auth/*', (c) => auth.handler(c.req.raw));
 
 // Populate user/session on context for the API routes below.
