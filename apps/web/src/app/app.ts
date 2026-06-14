@@ -1,22 +1,9 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
-import { HelloService } from './hello.service';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  template: `
-    <h1>solopreneur-starter</h1>
-    <p data-testid="hello">{{ message() }}</p>
-  `,
+  imports: [RouterOutlet],
+  template: `<router-outlet />`,
 })
-export class App implements OnInit {
-  private hello = inject(HelloService);
-  message = signal('loading…');
-
-  ngOnInit(): void {
-    this.hello.getHello().subscribe({
-      next: (r) => this.message.set(r.message),
-      error: () => this.message.set('API unreachable'),
-    });
-  }
-}
+export class App {}
