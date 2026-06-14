@@ -97,23 +97,23 @@ importers:
   packages/db:
     dependencies:
       dotenv:
-        specifier: latest
+        specifier: ^17.4.2
         version: 17.4.2
       drizzle-orm:
-        specifier: latest
+        specifier: ^0.45.2
         version: 0.45.2(postgres@3.4.9)
       postgres:
-        specifier: latest
+        specifier: ^3.4.9
         version: 3.4.9
     devDependencies:
       '@types/node':
         specifier: ^25.9.3
         version: 25.9.3
       drizzle-kit:
-        specifier: latest
+        specifier: ^0.31.10
         version: 0.31.10
       tsx:
-        specifier: latest
+        specifier: ^4.22.4
         version: 4.22.4
       typescript:
         specifier: ^6.0.3

@@ -17,13 +17,13 @@
     "db:seed": "tsx src/seed.ts"
   },
   "dependencies": {
-    "drizzle-orm": "latest",
-    "postgres": "latest",
-    "dotenv": "latest"
+    "drizzle-orm": "^0.45.2",
+    "postgres": "^3.4.9",
+    "dotenv": "^17.4.2"
   },
   "devDependencies": {
-    "drizzle-kit": "latest",
-    "tsx": "latest",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.22.4",
     "typescript": "^6.0.3",
     "@types/node": "^25.9.3"
   }
