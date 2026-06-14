@@ -2,10 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { app } from '../src/app';
 
 describe('api', () => {
-  it('GET /health returns ok', async () => {
+  it('GET /health returns ok with a db status field', async () => {
     const res = await app.request('/health');
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ status: 'ok' });
+    const body = (await res.json()) as { status: string; db: string };
+    expect(body.status).toBe('ok');
+    expect(['ok', 'down']).toContain(body.db);
   });
 
   it('GET /api/hello returns a message', async () => {
